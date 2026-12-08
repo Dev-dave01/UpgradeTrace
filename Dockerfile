@@ -7,7 +7,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/upgradetrace ./cmd/upgradetrace
 
 # Runtime stage
-FROM alpine:3.21
+FROM alpine:3.25
 RUN adduser -D -u 10001 upgradetrace && apk add --no-cache ca-certificates
 COPY --from=build /out/upgradetrace /usr/local/bin/upgradetrace
 USER upgradetrace
