@@ -76,3 +76,9 @@ func (d Delivery) Send(ctx context.Context, payload interface{}) error {
 	return lastErr
 }
 
+// IsPermanentFailure reports whether an HTTP status should stop
+// retries: 410 (gone) and 404 (never existed) mean the endpoint is
+// dead.
+func IsPermanentFailure(status int) bool {
+	return status == http.StatusGone || status == http.StatusNotFound
+}
