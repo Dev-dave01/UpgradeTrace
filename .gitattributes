@@ -1,0 +1,4 @@
+*.xdr.gz binary
+*.wasm binary
+dist/** -diff
+go.sum -diff

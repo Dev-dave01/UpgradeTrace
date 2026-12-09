@@ -1,0 +1,21 @@
+# Binaries
+/upgradetrace
+/dist/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# Environment (never commit secrets)
+.env
+
+# Test and coverage output
+*.out
+coverage.txt
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
