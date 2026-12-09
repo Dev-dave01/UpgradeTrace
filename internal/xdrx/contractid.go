@@ -31,3 +31,16 @@ func ParseContractID(s string) (xdr.ContractId, error) {
 	return id, nil
 }
 
+// IsContractStrkey reports whether s is shaped like a contract
+// address: C followed by 55 base32 characters.
+func IsContractStrkey(s string) bool {
+	if len(s) != 56 || s[0] != 'C' {
+		return false
+	}
+	for _, c := range s[1:] {
+		if !((c >= 'A' && c <= 'Z') || (c >= '2' && c <= '7')) {
+			return false
+		}
+	}
+	return true
+}
