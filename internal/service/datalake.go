@@ -106,3 +106,24 @@ func b64Encode(b []byte) string {
 	return base64.StdEncoding.EncodeToString(b)
 }
 
+// LakeFor builds a LedgerSource from the DATASTORE_* settings:
+// kind is DATASTORE_TYPE (S3 or LOCAL), path is DATASTORE_PATH.
+// A nil source (no error) means no lake is configured.
+func LakeFor(kind, path string) (LedgerSource, error) {
+	switch kind {
+	case "S3":
+		if path == "" {
+			return nil, errors.New("DATASTORE_PATH required for S3 lakes")
+		}
+		return HTTPLake{
+			Base: "https://s3.us-east-1.amazonaws.com/aws-public-blockchain",
+			Path: path,
+		}, nil
+	case "LOCAL":
+		if path == "" {
+			return nil, errors.New("DATASTORE_PATH required for LOCAL lakes")
+		}
+		return LocalLake{Dir: path}, nil
+	}
+	return nil, nil
+}
