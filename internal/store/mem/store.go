@@ -382,3 +382,7 @@ func (s *Store) WasmCount(ctx context.Context) (int64, error) {
 	return int64(len(s.blobs)), nil
 }
 
+// BlobCount is a naming-symmetry alias for WasmCount.
+func (s *Store) BlobCount(ctx context.Context) (int64, error) {
+	return s.WasmCount(ctx)
+}
