@@ -51,3 +51,9 @@ schema is created on first open; `schema.sql` is embedded in the
 binary. Deleting the file starts fresh — the live tail will
 re-catch-up, but backfilled history is lost.
 
+## Logs and metrics
+
+`LOG_LEVEL=debug` for extractor decisions. Process counters
+(ledgers ingested, upgrades stored, diffs computed, webhook
+failures) live in `internal/observ`; surfacing them as Prometheus
+is M6.
