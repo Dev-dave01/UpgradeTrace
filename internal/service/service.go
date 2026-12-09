@@ -120,3 +120,15 @@ func (s *Service) ingestOnce(ctx context.Context) error {
 	return nil
 }
 
+// BehindLedgers reports how far the store trails the network tip.
+func (s *Service) BehindLedgers(ctx context.Context) (int64, error) {
+	latest, err := s.RPC.GetLatestLedger(ctx)
+	if err != nil {
+		return 0, err
+	}
+	stored, err := s.Store.LatestLedger(ctx)
+	if err != nil {
+		return 0, err
+	}
+	return int64(latest) - stored, nil
+}
