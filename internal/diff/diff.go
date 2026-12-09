@@ -66,3 +66,8 @@ func sameSignature(a, b model.FunctionSpec) bool {
 	return true
 }
 
+// Empty reports whether an available diff contains no changes at
+// all — the "routine upgrade" signal.
+func Empty(d model.InterfaceDiff) bool {
+	return d.Available && len(d.Added) == 0 && len(d.Removed) == 0 && len(d.Changed) == 0
+}
