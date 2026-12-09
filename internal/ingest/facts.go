@@ -63,3 +63,10 @@ func (f *LedgerFacts) Empty() bool {
 		len(f.Deployments) == 0
 }
 
+// HasUpgrades reports whether any executable_update event was
+// observed in this ledger.
+func (f *LedgerFacts) HasUpgrades() bool { return len(f.Upgrades) > 0 }
+
+// PointerCount reports how many contract instance entries were
+// observed.
+func (f *LedgerFacts) PointerCount() int { return len(f.InstancePointers) }
