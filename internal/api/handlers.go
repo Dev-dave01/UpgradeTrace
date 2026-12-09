@@ -227,3 +227,14 @@ func parseInt64(s string) (int64, error) {
 	return n, err
 }
 
+// validWatchValue checks the watch_value matches its type: a
+// C-strkey for contract watches, a 64-hex hash for wasm watches.
+func validWatchValue(watchType, value string) bool {
+	switch watchType {
+	case string(model.WatchTypeContract):
+		return len(value) == 56 && value[0] == 'C'
+	case string(model.WatchTypeWasmHash):
+		return len(value) == 64
+	}
+	return false
+}
