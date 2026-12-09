@@ -203,3 +203,14 @@ Deliveries carry `X-UpgradeTrace-Signature: sha256=<hmac>` over the raw body, ke
 | M5 Webhooks & watchlists | Delivery, retries, signatures | done |
 | M6 Scale | Postgres store, Prometheus metrics, Helm | planned |
 
+## Contributing
+
+Issues are scoped for the Stellar Wave on Drips — see [`CONTRIBUTING.md`](CONTRIBUTING.md). Non-Wave contributions are always welcome.
+
+## Security
+
+Read-only by design; no keys are handled. Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md).
+
+## License
+
+Apache-2.0. See [`LICENSE`](LICENSE).
