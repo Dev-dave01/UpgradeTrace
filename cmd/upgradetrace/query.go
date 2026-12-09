@@ -153,3 +153,8 @@ func cmdDiff(ctx context.Context, args []string) error {
 	return nil
 }
 
+// printJSON renders a value for CLI output.
+func printJSON(v interface{}) {
+	out, _ := json.MarshalIndent(v, "", "  ")
+	fmt.Println(string(out))
+}
