@@ -60,3 +60,11 @@ func (n *Notifier) NotifyUpgrade(ctx context.Context, ev model.UpgradeEvent) err
 	return nil
 }
 
+// WatchCount reports how many watchlist entries exist.
+func (n *Notifier) WatchCount(ctx context.Context) (int, error) {
+	ws, err := n.Store.ListWatches(ctx)
+	if err != nil {
+		return 0, err
+	}
+	return len(ws), nil
+}
