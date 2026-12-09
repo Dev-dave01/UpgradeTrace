@@ -1,0 +1,8 @@
+.git
+dist
+*.db
+*.db-shm
+*.db-wal
+.env
+coverage.txt
+upgradetrace
