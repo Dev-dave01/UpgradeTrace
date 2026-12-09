@@ -1,0 +1,126 @@
+openapi: 3.1.0
+info:
+  title: UpgradeTrace API
+  version: 0.1.0-pre
+  description: >
+    Upgrade history and shared-code graph for Soroban contracts.
+    Read-only; no authentication in v0.1 (private deployments).
+servers:
+  - url: http://localhost:8080
+paths:
+  /v1/health:
+    get:
+      summary: Operational status
+      responses:
+        "200":
+          description: Health payload
+  /v1/contracts/{contractId}/history:
+    get:
+      summary: Full upgrade timeline, oldest first
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Timeline }
+        "404": { description: Unknown contract }
+  /v1/contracts/{contractId}/current:
+    get:
+      summary: Current executable and pointers
+      parameters:
+        - name: contractId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Contract row }
+        "404": { description: Unknown contract }
+  /v1/wasm/{wasmHash}:
+    get:
+      summary: WASM blob metadata
+      parameters:
+        - name: wasmHash
+          in: path
+          required: true
+          schema: { type: string, minLength: 64, maxLength: 64 }
+      responses:
+        "200": { description: Blob row }
+        "404": { description: Unknown hash }
+  /v1/wasm/{wasmHash}/adopters:
+    get:
+      summary: Contracts running this hash
+      parameters:
+        - name: wasmHash
+          in: path
+          required: true
+          schema: { type: string }
+        - name: as_of_ledger
+          in: query
+          required: false
+          schema: { type: integer, format: int64 }
+      responses:
+        "200": { description: Adopter list }
+  /v1/wasm/{wasmHash}/adopters/count-over-time:
+    get:
+      summary: Adoption count samples
+      parameters:
+        - name: wasmHash
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200": { description: Timeline points }
+  /v1/upgrades/recent:
+    get:
+      summary: Recent upgrades network-wide
+      parameters:
+        - name: within_ledgers
+          in: query
+          required: false
+          schema: { type: integer, format: int64, default: 17280 }
+      responses:
+        "200": { description: Upgrade events }
+  /v1/upgrades/{id}/diff:
+    get:
+      summary: Interface diff for one upgrade
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        "200": { description: Upgrade with diff }
+        "404": { description: Unknown upgrade }
+  /v1/watchlist:
+    get:
+      summary: List watches
+      responses:
+        "200": { description: Watch entries }
+    post:
+      summary: Create a watch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [watch_type, watch_value, webhook_url]
+              properties:
+                watch_type: { type: string, enum: [contract, wasm_hash] }
+                watch_value: { type: string }
+                webhook_url: { type: string, format: uri }
+      responses:
+        "201": { description: Created }
+        "400": { description: Invalid body }
+  /v1/watchlist/{id}:
+    delete:
+      summary: Delete a watch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        "204": { description: Deleted }
+        "404": { description: Unknown watch }
