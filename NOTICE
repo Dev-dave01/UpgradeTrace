@@ -1,0 +1,9 @@
+UpgradeTrace
+Copyright 2026 UpgradeTrace contributors
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).
+
+It depends on:
+- github.com/stellar/go (Apache-2.0) — XDR types
+- modernc.org/sqlite (MIT-style, BSD-derived) — pure-Go SQLite
