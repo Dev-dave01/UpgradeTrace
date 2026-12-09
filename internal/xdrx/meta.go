@@ -70,3 +70,8 @@ func EncodeBase64(v interface{}) (string, error) {
 	return xdr.MarshalBase64(v)
 }
 
+// EncodeLedgerEntryBase64 renders any XDR-encodable value as base64
+// (used when building getLedgerEntries keys).
+func EncodeLedgerEntryBase64(v interface{}) (string, error) {
+	return xdr.MarshalBase64(v)
+}
