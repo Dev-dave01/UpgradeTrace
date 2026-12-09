@@ -120,3 +120,6 @@ func (c *Client) GetEvents(ctx context.Context, startLedger, endLedger uint32, t
 	return res.Events, err
 }
 
+// LedgerXDRField names the getLedgers response field carrying the
+// close metadata, so a future rename is a one-line change.
+const LedgerXDRField = "metadataXdr"
