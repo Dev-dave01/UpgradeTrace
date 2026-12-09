@@ -1,0 +1,16 @@
+version: 2
+project_name: upgradetrace
+builds:
+  - id: upgradetrace
+    main: ./cmd/upgradetrace
+    env: [CGO_ENABLED=0]
+    ldflags:
+      - -s -w -X github.com/upgrade-trace/upgradetrace/internal/version.Version={{ .Version }}
+    goos: [linux, darwin]
+    goarch: [amd64, arm64]
+archives:
+  - formats: [tar.gz]
+dockers:
+  - image_templates:
+      - ghcr.io/{{ .Env.REGISTRY_ORG }}/upgradetrace:{{ .Tag }}
+    dockerfile: Dockerfile
