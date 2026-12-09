@@ -1,0 +1,27 @@
+services:
+  upgradetrace:
+    build: .
+    restart: unless-stopped
+    environment:
+      NETWORK: ${NETWORK:-testnet}
+      RPC_URL: ${RPC_URL:-https://soroban-testnet.stellar.org}
+      DATABASE_URL: sqlite:/data/upgradetrace.db
+      DATASTORE_TYPE: ${DATASTORE_TYPE:-}
+      DATASTORE_PATH: ${DATASTORE_PATH:-}
+      WATCH_CONTRACTS: ${WATCH_CONTRACTS:-}
+      DIFF_WORKER_ENABLED: "true"
+      LISTEN_ADDR: ":8080"
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "8080:8080"
+    volumes:
+      - data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/v1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  data:
