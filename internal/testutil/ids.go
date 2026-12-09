@@ -29,3 +29,11 @@ func ContractID32(id string) xdr.ContractId {
 	return out
 }
 
+// ContractIDs builds n distinct contract IDs.
+func ContractIDs(n int) []string {
+	out := make([]string, n)
+	for i := 0; i < n; i++ {
+		out[i] = ContractID(byte(i + 1))
+	}
+	return out
+}
