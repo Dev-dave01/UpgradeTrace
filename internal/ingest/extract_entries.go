@@ -80,3 +80,12 @@ func instancePointer(cd *xdr.ContractDataEntry) (InstancePointer, bool) {
 	}, true
 }
 
+// TotalCodeBytes sums the raw size of the wasm blobs observed in
+// this ledger — a rough ingestion-cost metric.
+func (f *LedgerFacts) TotalCodeBytes() int {
+	n := 0
+	for _, b := range f.CodeBlobs {
+		n += len(b.Code)
+	}
+	return n
+}
