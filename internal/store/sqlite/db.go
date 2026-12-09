@@ -45,3 +45,7 @@ func (s *Store) Close() error { return s.db.Close() }
 // transactions; not part of the store contract.
 func (s *Store) DB() *sql.DB { return s.db }
 
+// Ping verifies the database is reachable (compose healthchecks).
+func (s *Store) Ping() error {
+	return s.db.Ping()
+}
