@@ -99,3 +99,12 @@ func (c *Client) attempt(ctx context.Context, body []byte, result interface{}) e
 	return nil
 }
 
+// NewWithRetries builds a client with a custom retry budget (the
+// backfill uses fewer, longer attempts).
+func NewWithRetries(url string, maxAttempts int) *Client {
+	c := New(url)
+	if maxAttempts >= 1 {
+		c.MaxAttempts = maxAttempts
+	}
+	return c
+}
