@@ -123,3 +123,20 @@ func pathInt64(r *http.Request, name string) (int64, error) {
 	return strconv.ParseInt(r.PathValue(name), 10, 64)
 }
 
+// Routes lists the registered route patterns, for smoke tests and
+// operator reference.
+func (s *Server) Routes() []string {
+	return []string{
+		"GET /v1/health",
+		"GET /v1/contracts/{contractId}/history",
+		"GET /v1/contracts/{contractId}/current",
+		"GET /v1/wasm/{wasmHash}",
+		"GET /v1/wasm/{wasmHash}/adopters",
+		"GET /v1/wasm/{wasmHash}/adopters/count-over-time",
+		"GET /v1/upgrades/recent",
+		"GET /v1/upgrades/{id}/diff",
+		"POST /v1/watchlist",
+		"GET /v1/watchlist",
+		"DELETE /v1/watchlist/{id}",
+	}
+}
