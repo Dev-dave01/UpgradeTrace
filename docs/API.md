@@ -65,3 +65,22 @@ hasn't reached it yet. When either side lacks a parsable
 `contractspecv0`, the diff is returned with `available: false` and a
 reason — never guessed.
 
+## POST /v1/watchlist
+
+```json
+{
+  "watch_type": "contract",        // or "wasm_hash"
+  "watch_value": "CABC…",          // strkey, or 64-char wasm hash
+  "webhook_url": "https://example.com/hook"
+}
+```
+
+Returns `201` with the created entry and its `id`.
+
+## GET /v1/watchlist
+
+All entries.
+
+## DELETE /v1/watchlist/{id}
+
+`204` on success, `404` if unknown.
